@@ -474,7 +474,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(text.count("ref: ${{ github.sha }}"), 3)
         self.assertIn("group: release-publication\n", text)
         self.assertIn("cancel-in-progress: false", text)
-        self.assertIn("needs: [version, build-windows]", text)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", text)
         gates = (
             "check prebuilt libraries", "build macOS plugin (universal)",
             "verify universal binary", "merge Windows binaries into the bundle",
